@@ -5,7 +5,7 @@ import os
 load_dotenv('../.env')
 
 app = Flask(__name__)
-app.secret_key = os.environ('SECRET_KEY')
+app.secret_key = os.environ['SECRET_KEY']
 
 @app.route('/')
 def home():
