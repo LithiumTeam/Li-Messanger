@@ -1,0 +1,138 @@
+@font-face {
+	font-family: "vazir";
+	src: url("../font/Vazirmatn-Medium.ttf");
+}
+
+@font-face {
+	font-family: "vazir_bold";
+	src: url("../font/Vazirmatn-ExtraBold.ttf");
+}
+
+*{
+	margin:0;
+	box-sizing:border-box;
+	text-decoration:none;
+	color:white;
+	direction: rtl;
+	font-family: "vazir";
+	transition: all 400ms ease;
+}
+
+body{
+	height:100%;
+	width:100%;
+	background-image:url('../img/bg.png');
+	background-size:cover;
+}
+
+.container{
+	width:100%;
+	min-height:100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 10% 4%;
+}
+
+.container > .LoginForm{
+	height:590px;
+	width: 500px;
+	background-color: rgba(0, 0, 0, 0.077);
+	backdrop-filter: blur(10px);
+	border:2px solid #441a82;
+	border-radius: 50px;
+	display: flex;
+	align-items: center;
+	gap:30px;
+	flex-direction: column;
+	padding-top: 1%;
+
+	&:hover{
+		box-shadow: 0px 0px 30px #441a82;
+		transform: translateY(-1%);
+	}
+}
+
+.container > .LoginForm > .title{
+	width:100%;
+	height:40%;
+	display:flex;
+	align-items: center;
+	gap:5px;
+	flex-direction: column;
+}
+
+.container > .LoginForm > .title > img.logo{
+	width:160px;
+	border-radius: 100%;
+}
+
+.container > .LoginForm > .title > h1{
+	font-family: "vazir_bold";
+	font-weight: bolder;
+	font-size: 40px;
+}
+
+.container > .LoginForm > .InputList{
+	width:100%;
+	height:30%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap:30px;
+}
+
+.container > .LoginForm > .InputList > .Item{
+	width:100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: relative;
+}
+
+.container > .LoginForm > .InputList > .Item > .Item_input{
+	height:50px;
+	font-size: 18px;
+	background-color: #100921;
+	width:90%;
+	border-radius: 20px;
+	border:2px solid #261549;
+	padding-right: 10%;
+	outline: none;
+	&::placeholder{
+		color:#6e5c9d;
+	}
+	&:hover,&:focus{
+		border:2px solid #3c1e78;
+	}
+}
+
+.container > .LoginForm > .InputList > .Item > img.icon{
+	width:25px;
+	position: absolute;
+	right:7%;
+}
+
+.container > .LoginForm > button.btn_submit{
+	width:90%;
+	height: 50px;
+	border-radius: 20px;
+	background: linear-gradient(150deg,#ab29fc,#5408f3);
+	border:0;
+	font-size: 25px;
+	cursor: pointer;
+
+	&:hover{
+		transform: translateY(-10%);
+	}
+}
+
+.container > .LoginForm > .signup{
+	color:#b11ee6;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap:5px;
+	margin-bottom: 5%;
+}
