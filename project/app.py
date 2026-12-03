@@ -10,10 +10,10 @@ app.secret_key = os.environ['SECRET_KEY']
 @app.route('/')
 def home():
     if not session:
-        return redirect('/login?action_redirector=/')
+        return redirect('/auth?action_redirector=/')
     return render_template('index.html')
 
-@app.route('/login')
+@app.route('/auth')
 def login():
     if session:
         return redirect('/')
