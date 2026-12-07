@@ -2,6 +2,7 @@ from flask import Blueprint,request,redirect,flash,session,jsonify
 import smtplib, random
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
+from config import User, db
 
 loginBlueprint = Blueprint('api', __name__)
 
@@ -24,16 +25,24 @@ def apiLogin():
         msg['Subject'] = "Li-Messanger Login"
 
         body = f"سلام! شما برای لاگین به پیام رسان Li-Messanger درخواست داده اید.\nکد ورود شما : {code}"
-
         msg.attach(MIMEText(body, 'plain'))
+
+        user = User.query.filter_by(email=email).first()
+        message = ''
+        if user:
+            message = f'خوش بازگشتید {user.username}!'
+        else:
+            message = f'خوش آمدید کاربر مهمان!'
 
         with smtplib.SMTP_SSL('smtp.gmail.com', 465) as server:
             server.login(senderEmail, appPassword)
             server.send_message(msg)
         session['login_code'] = code
+        session['email'] = email
         return jsonify({
             'success':True,
-            'message':'کد با موفقیت به ایمیل شما ارسال شد.'
+            'message':'کد با موفقیت به ایمیل شما ارسال شد.',
+            'message': message
         })
     except:
         return jsonify({
@@ -45,6 +54,17 @@ def apiLogin():
 def apiLoginConfirm():
     code = request.form.get('code','')
     if session['code'] == code:
+
+        user = User.query.filter_by(email=email).first()
+        if not user:
+            user = User(email=session['email'])
+            db.session.add(user)
+            db.session.commit()
+
+        session['chats'] = user.chats
+        session['username'] = user.username
+        session['userid'] = user.userid
+        session['settings'] = user.settings
         session['login'] = True
         return jsonify({
             'success':True,
