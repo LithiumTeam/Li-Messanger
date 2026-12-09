@@ -1,4 +1,4 @@
-from flask import Blueprint,request,redirect,flash,session,jsonify
+from flask import Blueprint,request,redirect,session,jsonify
 import smtplib, random
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
@@ -12,8 +12,10 @@ def apiLogin():
         return redirect('/')
     email = request.form.get('email','')
     if email == '':
-        flash('ایمیل نامعتبر','error')
-        return redirect('/login')
+        return jsonify({
+            'success':False,
+            'message':'ایمیل نامعتبر.'
+        })
     try:
         with open('../../data.txt') as file:
             data = file.readlines()
