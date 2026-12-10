@@ -2,6 +2,7 @@ from flask import Flask,render_template,redirect,session,request,url_for
 from dotenv import load_dotenv
 from config import User, db
 import os
+from bp.login import loginBlueprint
 
 load_dotenv('../.env')
 
@@ -10,6 +11,8 @@ app.secret_key = os.environ['SECRET_KEY']
 app.config['SQLALCHEMY_DATABASE_URI'] = (os.environ['DATABASE_URL'])
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db.init_app(app)
+
+app.register_blueprint(loginBlueprint)
 
 with app.app_context():
     db.create_all()

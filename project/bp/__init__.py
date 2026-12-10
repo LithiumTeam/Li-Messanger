@@ -1,4 +1,4 @@
-from project.bp.login import loginBlueprint
+from .login import loginBlueprint
 
 __all__ = [
     'loginBlueprint'

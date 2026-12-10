@@ -6,7 +6,7 @@ from config import User, db
 
 loginBlueprint = Blueprint('api', __name__)
 
-@loginBlueprint.route('/login/send-otp', methods=['POST'])
+@loginBlueprint.route('/login/send-otp', methods=['GET','POST'])
 def apiLogin():
     if session:
         return redirect('/')
