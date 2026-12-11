@@ -3,23 +3,29 @@ import smtplib, random
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from config import User, db
+import os
+
+base_dir = os.path.dirname(os.path.abspath(__file__))
+file_path = os.path.join(base_dir, 'data.txt')
 
 loginBlueprint = Blueprint('api', __name__)
 
-@loginBlueprint.route('/login/send-otp', methods=['GET','POST'])
+@loginBlueprint.route('/login/send-otp', methods=['POST'])
 def apiLogin():
     if session:
         return redirect('/')
-    email = request.form.get('email','')
+    email = request.json.get('email','')
     if email == '':
         return jsonify({
             'success':False,
             'message':'ایمیل نامعتبر.'
         })
     try:
-        with open('../../data.txt') as file:
+        with open(file_path, encoding='utf-8') as file:
             data = file.readlines()
-            senderEmail,appPassword = data[0],data[1]
+            senderEmail = data[0].strip()
+            appPassword = data[1].strip()
+            
         code = str(random.randint(1000,9999))
         msg = MIMEMultipart()
         msg['From'] = senderEmail
@@ -46,7 +52,8 @@ def apiLogin():
             'message':'کد با موفقیت به ایمیل شما ارسال شد.',
             'message': message
         })
-    except:
+    except Exception as ex:
+        print(ex);
         return jsonify({
             'success':False,
             'message':'خطا در ارسال ایمیل.'
