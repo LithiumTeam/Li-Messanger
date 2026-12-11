@@ -18,12 +18,14 @@
 
 				<div class="Item">
 					<img src="{{ url_for('static', filename='img/mail.svg') }}" id="mail_icon" alt="" class="icon">
-					<input type="email" name="email" class="Item_input" placeholder="آدرس ایمیل">
+					<input type="email" id="email" name="email" class="Item_input" placeholder="آدرس ایمیل">
 				</div>
 			</div>
 
 			<button type="submit" class="btn_submit">ورود و ثبت نام</button>
 		</form>
 	</div>
+
+	<script src="{{ url_for('static', filename='js/auth/script.js') }}"></script>
 </body>
 </html>
