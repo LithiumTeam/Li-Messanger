@@ -2,6 +2,8 @@ from flask import Blueprint,request,redirect,session,jsonify
 import smtplib, random
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
+from email.utils import formatdate
+import ssl
 from config import User, db
 import os
 
@@ -31,6 +33,9 @@ def apiLogin():
         msg['From'] = senderEmail
         msg['To'] = email
         msg['Subject'] = "Li-Messanger Login"
+        msg['Date'] = formatdate(localtime=True)
+        msg['Reply-To'] = sender_email
+        context = ssl.create_default_context()
 
         body = f"سلام! شما برای لاگین به پیام رسان Li-Messanger درخواست داده اید.\nکد ورود شما : {code}"
         msg.attach(MIMEText(body, 'plain'))
@@ -42,10 +47,10 @@ def apiLogin():
         else:
             message = f'خوش آمدید کاربر مهمان!'
 
-        with smtplib.SMTP_SSL('smtp.gmail.com', 465) as server:
+        with smtplib.SMTP_SSL('smtp.gmail.com', 465, context=context) as server:
             server.login(senderEmail, appPassword)
-            server.send_message(msg)
-        session['login_code'] = code
+            server.sendmail(senderEmail, email, server.as_string())
+        session['code'] = code
         session['email'] = email
         return jsonify({
             'success':True,
@@ -53,7 +58,7 @@ def apiLogin():
             'message': message
         })
     except Exception as ex:
-        print(ex);
+        print(ex)
         return jsonify({
             'success':False,
             'message':'خطا در ارسال ایمیل.'
