@@ -1,12 +1,14 @@
 const express = require('express');
 const morgan = require('morgan');
 const helmet = require('helmet');
+require('dotenv').config();
 
 const app = express();
 
 app.use(morgan());
 app.use(helmet());
 
-app.listen(5500,() => {
-	console.log("app is running");
+let port = process.env.PORT || 5500;
+app.listen(port,() => {
+	console.log(`app is running on port ${port}!`);
 });
