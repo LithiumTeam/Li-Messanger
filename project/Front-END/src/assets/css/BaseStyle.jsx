@@ -10,6 +10,7 @@ export const GlobalStyle = createGlobalStyle`
         --light-purple: #c37cd9;
         --dark-purple: #7800f0;
         --super-dark-purple: #100020;
+        --ultra-dark-purple: #0a0013;
         --super-light-purple: #f5d4ff;
     }
 
