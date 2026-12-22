@@ -10,4 +10,4 @@ Router.post('/set_password',user_handler.SetPassword);
 
 Router.get('/profile',user_handler.Profile);
 
-export default Router;
+module.exports = Router;
