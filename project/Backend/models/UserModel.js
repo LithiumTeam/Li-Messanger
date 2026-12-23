@@ -14,6 +14,20 @@ class UserModel{
         }
     }
 
+    async GetUserById(id){
+	try{
+            const res = await pool.query(`SELECT * FROM user WHERE id = ?`,[id]);
+            let data = res[0];
+
+            return {"result":data};
+
+        }catch(err){
+            console.log(`Error In User DB GetUserByEmail : ${err}`);
+            return {"error":"there was a error"};
+        }
+
+    }
+
     async InsertUser(name,username,email){
         try{
             const res = await pool.query(`INSERT INTO user (name,username,email) VALUES (?,?,?)`,[name,username,email]);
@@ -26,11 +40,11 @@ class UserModel{
         }
     }
 
-    async SetPassword(password,email){
+    async SetPassword(password,id){
         try{
             const res = await pool.query(`UPDATE user
                                           SET password = ?
-                                          WHERE email = ?; `,[password,email]);
+                                          WHERE id = ?; `,[password,id]);
 
             return {"result":"success"};
 

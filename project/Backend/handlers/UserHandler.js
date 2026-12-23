@@ -46,6 +46,9 @@ class UserHandler{
 					}
 				}
 				else{
+					if(!req.body.password){
+						res.status(400).send({"error":"the password is blank"});
+					}
 					let validate_pass = await bcrypt.compare(req.body.password, check_email.result[0].password);
 					if(!validate_pass){
 						res.status(400).send({"error":"password is not valid"});
@@ -79,8 +82,50 @@ class UserHandler{
     
     async SetPassword(req,res){
         try{
-            res.send('test');
-            
+		const schema = {
+			last_password : Joi.string(),
+			new_password : Joi.string().min(6).max(200).required()
+		}
+
+		let validate_data = Joi.object(schema).validate(req.body);
+
+		if(validate_data.error){
+			res.status(400).send({error:validate_data.error.message});
+		}
+		else{
+			let get_user = await user_model.GetUserById(req.userData.id);
+
+			if(get_user.error){
+				res.status(500).send({'error':'there was a error'});
+			}
+			else{
+				if(!get_user.result[0].password){
+					let new_pass = await bcrypt.hash(req.body.new_password,10);
+
+					let set_pass = await user_model.SetPassword(new_pass,req.userData.id);
+
+					if(set_pass.error){
+            					res.status(500).send({'error':'there was a error'});
+					}else{
+						res.send({'status':'success'});
+					}
+				}else{
+					let validate_pass = await bcrypt.compare(req.body.last_password,get_user.result[0].password);
+					if(!validate_pass){
+						res.status(400).send({"error":"your last password is not valid"});
+					}else{
+						let new_pass = await bcrypt.hash(req.body.new_password,10);
+	
+						let set_pass = await user_model.SetPassword(new_pass,req.userData.id);
+						res.send({"status":"success"});
+					}
+				}
+
+			}
+
+		}
+
+
         }catch(err){
             console.log(`Error In User Handler SetPassword : ${err}`);
             res.status(500).send({'error':'there was a error'});
@@ -89,11 +134,38 @@ class UserHandler{
 
     async Profile(req,res){
         try{
-            res.send('test');
+		console.log(req.userData)
+		let user = await user_model.GetUserById(req.userData.id);
+		if (user.error) {
+   			res.status(500).send('there was a error');
+   		} else {
+       			if (user.length == 0) {
+    			    return res.send({ error: 'the user was not found' });
+      			} 
+
+			else {
+			  let data_send = { id: user.result[0].id, name: user.result[0].name, email: user.result[0].email, date_joined: user.result[0].date_joined };
+			  res.send(data_send);
+			}
+		}
         }catch(err){
             console.log(`Error In User Handler Profile : ${err}`);
             res.status(500).send({'error':'there was a error'});
         }
+    }
+
+    async LogOut(req, res) {
+	try {
+		res.clearCookie('token', {
+			httpOnly: true,
+			secure: true,
+			sameSite: 'lax'
+		});
+		res.send({ status: 'succses' });
+	} catch (er) {
+		console.log(er)
+		return res.status(500).send({ error: 'there was a error' });
+	}
     }
 }
 
