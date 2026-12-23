@@ -18,7 +18,7 @@ class UserModel{
         try{
             const res = await pool.query(`INSERT INTO user (name,username,email) VALUES (?,?,?)`,[name,username,email]);
 
-            return {"result":"success"};
+            return {"result":"success","data":res};
 
         }catch(err){
             console.log(`Error In User DB InsertUser : ${err}`);
