@@ -28,9 +28,9 @@ class UserModel{
 
     }
 
-    async InsertUser(name,username,email){
+    async InsertUser(name,username,email,password){
         try{
-            const res = await pool.query(`INSERT INTO user (name,username,email) VALUES (?,?,?)`,[name,username,email]);
+            const res = await pool.query(`INSERT INTO user (name,username,email,password) VALUES (?,?,?,?)`,[name,username,email,password]);
 
             return {"result":"success","data":res};
 

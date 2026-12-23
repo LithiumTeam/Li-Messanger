@@ -12,7 +12,7 @@ class UserHandler{
         try{
 		const schema = {
 			email:Joi.string().email().max(200).required(),
-			password:Joi.string().min(6).max(200)
+			password:Joi.string().min(6).max(200).required()
 		}
 		let validate_data = Joi.object(schema).validate(req.body);
 
@@ -27,12 +27,14 @@ class UserHandler{
 			else{
 
 				if(check_email.result.length == 0){
-					let create_user = await user_model.InsertUser('user',`user${uuid.v4()}`,req.body.email);
+					let new_pass = await bcrypt.hash(req.body.password,10);
+					let create_user = await user_model.InsertUser('user',`user${uuid.v4()}`,req.body.email,new_pass);
 					if(create_user.error){
             					res.status(500).send({'error':'there was a error'});
 					}else{
+						console.log(create_user.data[0])
 						const token = jwt.sign({
-							id: create_user.data.InsertId
+							id: create_user.data[0].InsertId
 						}, process.env.SECRET_KEY, { expiresIn: '1h' });
 
 						res.cookie("token", token, {
@@ -56,7 +58,7 @@ class UserHandler{
 					}
 					else{
 						const token = jwt.sign({
-							id: check_email.result[0].id
+							id: check_email.result[0].ID
 						}, process.env.SECRET_KEY, { expiresIn: '1h' });
 
 						res.cookie("token", token, {
@@ -80,58 +82,6 @@ class UserHandler{
         }
     }
     
-    async SetPassword(req,res){
-        try{
-		const schema = {
-			last_password : Joi.string(),
-			new_password : Joi.string().min(6).max(200).required()
-		}
-
-		let validate_data = Joi.object(schema).validate(req.body);
-
-		if(validate_data.error){
-			res.status(400).send({error:validate_data.error.message});
-		}
-		else{
-			let get_user = await user_model.GetUserById(req.userData.id);
-
-			if(get_user.error){
-				res.status(500).send({'error':'there was a error'});
-			}
-			else{
-				if(!get_user.result[0].password){
-					let new_pass = await bcrypt.hash(req.body.new_password,10);
-
-					let set_pass = await user_model.SetPassword(new_pass,req.userData.id);
-
-					if(set_pass.error){
-            					res.status(500).send({'error':'there was a error'});
-					}else{
-						res.send({'status':'success'});
-					}
-				}else{
-					let validate_pass = await bcrypt.compare(req.body.last_password,get_user.result[0].password);
-					if(!validate_pass){
-						res.status(400).send({"error":"your last password is not valid"});
-					}else{
-						let new_pass = await bcrypt.hash(req.body.new_password,10);
-	
-						let set_pass = await user_model.SetPassword(new_pass,req.userData.id);
-						res.send({"status":"success"});
-					}
-				}
-
-			}
-
-		}
-
-
-        }catch(err){
-            console.log(`Error In User Handler SetPassword : ${err}`);
-            res.status(500).send({'error':'there was a error'});
-        }
-    }
-
     async Profile(req,res){
         try{
 		console.log(req.userData)
@@ -139,7 +89,7 @@ class UserHandler{
 		if (user.error) {
    			res.status(500).send('there was a error');
    		} else {
-       			if (user.length == 0) {
+       			if (user.result.length == 0) {
     			    return res.send({ error: 'the user was not found' });
       			} 
 

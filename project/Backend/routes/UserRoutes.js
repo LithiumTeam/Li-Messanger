@@ -7,8 +7,6 @@ const user_handler = new UserHandler();
 
 Router.post('/auth',user_handler.Auth);
 
-Router.post('/set_password',auth ,user_handler.SetPassword);
-
 Router.get('/profile',auth,user_handler.Profile);
 
 module.exports = Router;
