@@ -9,4 +9,6 @@ Router.post('/auth',user_handler.Auth);
 
 Router.get('/profile',auth,user_handler.Profile);
 
+Router.get('/logout',auth,user_handler.LogOut);
+
 module.exports = Router;

@@ -32,9 +32,9 @@ class UserHandler{
 					if(create_user.error){
             					res.status(500).send({'error':'there was a error'});
 					}else{
-						console.log(create_user.data[0])
+
 						const token = jwt.sign({
-							id: create_user.data[0].InsertId
+							id: create_user.user_id
 						}, process.env.SECRET_KEY, { expiresIn: '1h' });
 
 						res.cookie("token", token, {
@@ -84,7 +84,6 @@ class UserHandler{
     
     async Profile(req,res){
         try{
-		console.log(req.userData)
 		let user = await user_model.GetUserById(req.userData.id);
 		if (user.error) {
    			res.status(500).send('there was a error');

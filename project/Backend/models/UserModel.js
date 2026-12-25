@@ -30,9 +30,9 @@ class UserModel{
 
     async InsertUser(name,username,email,password){
         try{
-            const res = await pool.query(`INSERT INTO user (name,username,email,password) VALUES (?,?,?,?)`,[name,username,email,password]);
+            const [res] = await pool.query(`INSERT INTO user (name,username,email,password) VALUES (?,?,?,?)`,[name,username,email,password]);
 
-            return {"result":"success","data":res};
+            return {"result":"success","user_id":res.insertId};
 
         }catch(err){
             console.log(`Error In User DB InsertUser : ${err}`);
