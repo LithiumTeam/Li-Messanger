@@ -8,8 +8,8 @@ export const GlobalStyle = createGlobalStyle`
 
     :root {
         --light-purple: #c37cd9;
-        --dark-purple: #7800f0;
-        --super-dark-purple: #100020;
+        --dark-purple: #1d1b28;
+        --super-dark-purple: rgba(6,3,16,.2);
         --ultra-dark-purple: #0a0013;
         --super-light-purple: #f5d4ff;
     }
@@ -18,6 +18,8 @@ export const GlobalStyle = createGlobalStyle`
         font-family: IranSans;
         transition: all 300ms ease-in-out;
         color: var(--light-purple);
+	box-sizing:border-box;
+	margin:0;
     }
     
     html, body, #root {
