@@ -26,7 +26,6 @@ export function FuncProvider({children}){
 			})
 
 			const data = await res.json();
-			console.log(data);
 			if(res.error){
 				let error = res.error.replaceAll("/","");
 
@@ -49,9 +48,21 @@ export function FuncProvider({children}){
 		}
 	}
 
+	const CheckSessionHandler = async () => {
+		const res = await fetch("http://localhost:5500/api/auth/profile",{
+			credentials: "include",
+		})
+
+		const data = await res.json();
+
+		if(data.error){
+			navigate('/login');
+		}
+	} 
+
 	return (
     	<AuthContext.Provider
-   	  value={{AuthHandler}}>
+   	  value={{AuthHandler,CheckSessionHandler}}>
       		{children}
     	</AuthContext.Provider>
   	);

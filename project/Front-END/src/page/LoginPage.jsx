@@ -6,7 +6,6 @@ import { AuthContext } from "../context/AuthContext";
 
 export default function LoginPage() {
   const data = useContext(AuthContext);
-  console.log(data);	
   const PasswordInputHandler = () => {
 	  const PasswordInput = document.querySelector('#LoginPassword');
 
