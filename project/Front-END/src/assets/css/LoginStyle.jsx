@@ -100,6 +100,14 @@ export const PasswordInputIcon = styled.img`
     bottom:23%;
 `
 
+export const BottomPart = styled.div`
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:10px;
+`
 
 export const Button = styled.button`
     width:90%;
@@ -110,4 +118,10 @@ export const Button = styled.button`
     border:none;
     outline:none;
     border-radius:25px;
+`
+
+export const AlertMessage = styled.p`
+    color:#5132b3;
+    font-size:20px;
+    font-weight:bolder;
 `

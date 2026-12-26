@@ -20,6 +20,7 @@ export const GlobalStyle = createGlobalStyle`
         color: var(--light-purple);
 	box-sizing:border-box;
 	margin:0;
+	direction:ltr;
     }
     
     html, body, #root {

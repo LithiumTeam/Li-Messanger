@@ -1,8 +1,12 @@
 import { Link } from "react-router-dom"
-import { Container,LoginBox,TopPart,Logo,LogoTitle,LogoDec,InputList,ItemInput,Input,InputIcon,PasswordInputIcon,Button } from "../assets/css/LoginStyle"
+import { Container,LoginBox,TopPart,Logo,LogoTitle,LogoDec,InputList,ItemInput,Input,InputIcon,PasswordInputIcon,BottomPart,Button,AlertMessage } from "../assets/css/LoginStyle"
+import { ToastContainer, toast } from 'react-toastify';
+import { useContext } from "react";
+import { AuthContext } from "../context/AuthContext";
 
 export default function LoginPage() {
-  
+  const data = useContext(AuthContext);
+  console.log(data);	
   const PasswordInputHandler = () => {
 	  const PasswordInput = document.querySelector('#LoginPassword');
 
@@ -17,6 +21,8 @@ export default function LoginPage() {
   }
   
   return (
+<>
+    <ToastContainer/>
     <Container>
     	<LoginBox>
 	  <TopPart>
@@ -27,7 +33,7 @@ export default function LoginPage() {
 
 	  <InputList>
 	 	<ItemInput>
-	  		<Input type="email" placeholder="Email address" />
+	  		<Input type="email" placeholder="Email address" id="LoginEmail" />
 	 		<InputIcon src="/src/assets/image/email.svg" />
 	  	</ItemInput>
 
@@ -38,9 +44,13 @@ export default function LoginPage() {
 	  	</ItemInput>
 
 	  </InputList>
-
-	<Button type="submit"> Submit </Button>
+	  <BottomPart>
+	  	<Button type="submit" onClick={() => {data.AuthHandler()}}> Submit </Button>
+	  	<AlertMessage id="alert_message"></AlertMessage>
+	  </BottomPart>
     	</LoginBox>
-    </Container>
+  
+  </Container>
+</>
   )
 }
