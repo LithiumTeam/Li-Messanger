@@ -93,6 +93,14 @@ export const InputIcon = styled.img`
     bottom:23%;
 `
 
+export const PasswordInputIcon = styled.img`
+    width:30px;
+    position:absolute;
+    right:7%;
+    bottom:23%;
+`
+
+
 export const Button = styled.button`
     width:90%;
     height:60px;

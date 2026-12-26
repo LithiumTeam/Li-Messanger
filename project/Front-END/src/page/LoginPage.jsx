@@ -1,7 +1,21 @@
 import { Link } from "react-router-dom"
-import { Container,LoginBox,TopPart,Logo,LogoTitle,LogoDec,InputList,ItemInput,Input,InputIcon,Button } from "../assets/css/LoginStyle"
+import { Container,LoginBox,TopPart,Logo,LogoTitle,LogoDec,InputList,ItemInput,Input,InputIcon,PasswordInputIcon,Button } from "../assets/css/LoginStyle"
 
 export default function LoginPage() {
+  
+  const PasswordInputHandler = () => {
+	  const PasswordInput = document.querySelector('#LoginPassword');
+
+	 if(PasswordInput.type == "password"){ 
+		 event.target.src = "/src/assets/image/eye_off.svg";
+		 PasswordInput.type = "text";
+	 }else{ 
+		 event.target.src = "/src/assets/image/eye.svg";
+		 PasswordInput.type = "password";
+	 }
+
+  }
+  
   return (
     <Container>
     	<LoginBox>
@@ -18,8 +32,9 @@ export default function LoginPage() {
 	  	</ItemInput>
 
 	 	<ItemInput>
-	  		<Input type="password" placeholder="Password" />
+	  		<Input type="password" placeholder="Password" id="LoginPassword" />
 	 		<InputIcon src="/src/assets/image/lock.svg" />
+	 		<PasswordInputIcon src="/src/assets/image/eye.svg" onClick={() => {PasswordInputHandler()}}/>
 	  	</ItemInput>
 
 	  </InputList>
