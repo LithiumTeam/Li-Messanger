@@ -35,13 +35,13 @@ class UserHandler{
 
 						const token = jwt.sign({
 							id: create_user.user_id
-						}, process.env.SECRET_KEY, { expiresIn: '1h' });
+						}, process.env.SECRET_KEY, { expiresIn: '1d' });
 
 						res.cookie("token", token, {
 							  httpOnly: true,
 							  secure: true,
 							  sameSite: "lax",
-							  maxAge: 60 * 60 * 1000
+							  maxAge: 24 * 60 * 60 * 1000 
 						});
 						
 						res.send({status:"success"});
@@ -59,13 +59,13 @@ class UserHandler{
 					else{
 						const token = jwt.sign({
 							id: check_email.result[0].ID
-						}, process.env.SECRET_KEY, { expiresIn: '1h' });
+						}, process.env.SECRET_KEY, { expiresIn: '1d' });
 
 						res.cookie("token", token, {
 							  httpOnly: true,
 							  secure: true,
 							  sameSite: "lax",
-							  maxAge: 60 * 60 * 1000
+							  maxAge: 24 * 60 * 60 * 1000
 						});
 						
 						res.send({status:"success"});
