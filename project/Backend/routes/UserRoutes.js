@@ -11,4 +11,6 @@ Router.get('/profile',auth,user_handler.Profile);
 
 Router.get('/logout',auth,user_handler.LogOut);
 
+Router.get('/get_user/:id',auth,user_handler.GetProfile);
+
 module.exports = Router;

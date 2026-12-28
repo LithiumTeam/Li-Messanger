@@ -116,6 +116,30 @@ class UserHandler{
 		return res.status(500).send({ error: 'there was a error' });
 	}
     }
+
+    async GetProfile(req,res){
+	    try{
+		    let id = req.params.id;
+
+		    let get_user = await user_model.GetUserById(id);
+
+		    if(get_user.error){
+			    return res.status(500).send({ error: 'there was a error' });
+		    }else{
+			    if(get_user.result.length == 0){
+				    return res.status(400).send({ error: 'no users were found' });
+			    }else{
+				    let send_data = {name : get_user.result[0].name,username:get_user.result[0].username, date_joined: get_user.result[0].date_joined}
+
+				    res.send(send_data);
+			    }
+		    }
+
+	    } catch(er){
+		    console.log(er)
+		    return res.status(500).send({ error: 'there was a error' });
+	    }
+    }
 }
 
 module.exports = UserHandler;
