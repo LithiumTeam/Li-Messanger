@@ -20,7 +20,33 @@ CREATE TABLE `user` (
   `password` varchar(200) DEFAULT NULL,
   `date_joined` date NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`ID`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `conversations` (
+  `ID` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `user_one_id` int(10) unsigned NOT NULL,
+  `user_two_id` int(10) unsigned NOT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`ID`),
+  UNIQUE KEY `unique_conversation` (`user_one_id`,`user_two_id`),
+  KEY `user_two_id` (`user_two_id`),
+  CONSTRAINT `1` FOREIGN KEY (`user_one_id`) REFERENCES `user` (`ID`) ON DELETE CASCADE,
+  CONSTRAINT `2` FOREIGN KEY (`user_two_id`) REFERENCES `user` (`ID`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+CREATE TABLE `messages` (
+  `ID` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `conversation_id` int(10) unsigned NOT NULL,
+  `sender_id` int(10) unsigned NOT NULL,
+  `content` text NOT NULL,
+  `is_read` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`ID`),
+  KEY `idx_conversation` (`conversation_id`,`created_at`),
+  KEY `sender_id` (`sender_id`),
+  CONSTRAINT `1` FOREIGN KEY (`conversation_id`) REFERENCES `conversations` (`ID`) ON DELETE CASCADE,
+  CONSTRAINT `2` FOREIGN KEY (`sender_id`) REFERENCES `user` (`ID`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 ```
 
 then open bash and go to the backend directory:
@@ -105,7 +131,33 @@ CREATE TABLE `user` (
   `password` varchar(200) DEFAULT NULL,
   `date_joined` date NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`ID`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `conversations` (
+  `ID` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `user_one_id` int(10) unsigned NOT NULL,
+  `user_two_id` int(10) unsigned NOT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`ID`),
+  UNIQUE KEY `unique_conversation` (`user_one_id`,`user_two_id`),
+  KEY `user_two_id` (`user_two_id`),
+  CONSTRAINT `1` FOREIGN KEY (`user_one_id`) REFERENCES `user` (`ID`) ON DELETE CASCADE,
+  CONSTRAINT `2` FOREIGN KEY (`user_two_id`) REFERENCES `user` (`ID`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+CREATE TABLE `messages` (
+  `ID` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `conversation_id` int(10) unsigned NOT NULL,
+  `sender_id` int(10) unsigned NOT NULL,
+  `content` text NOT NULL,
+  `is_read` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`ID`),
+  KEY `idx_conversation` (`conversation_id`,`created_at`),
+  KEY `sender_id` (`sender_id`),
+  CONSTRAINT `1` FOREIGN KEY (`conversation_id`) REFERENCES `conversations` (`ID`) ON DELETE CASCADE,
+  CONSTRAINT `2` FOREIGN KEY (`sender_id`) REFERENCES `user` (`ID`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 ```
 
 then open bash and go to the backend directory:
