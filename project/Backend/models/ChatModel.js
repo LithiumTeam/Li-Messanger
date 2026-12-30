@@ -27,9 +27,13 @@ class ChatModel{
 		}
 	}
 
-	async GetMessages(){
+	async GetMessages(user_id,conversation_id){
 		try{
+			let res = await pool.query(`SELECT * FROM messages WHERE sender_id = ? AND conversation_id = ?`,[user_id,conversation_id]);
 
+			let data = res[0];
+
+			return {"result":data};
 		}
 		catch(err){
 			console.log(`Error in ChatModel GetMessages : ${err}`);
@@ -37,9 +41,11 @@ class ChatModel{
 		}
 	}
 
-	async DeleteMessage(){
+	async DeleteMessage(id,sender_id){
 		try{
+			let [res] = await pool.query(`DELETE FROM messages WHERE id = ? AND sender_id = ?`,[id,sender_id]);
 
+			return {"result":res};
 		}
 		catch(err){
 			console.log(`Error in ChatModel DeleteMessage : ${err}`);
@@ -47,9 +53,11 @@ class ChatModel{
 		}
 	}
 
-	async EditMessage(){
+	async EditMessage(content,id,sender_id){
 		try{
+			let [res] = await pool.query(`UPDATE messages SET content=? WHERE id = ? AND sender_id = ?`,[content,id,sender_id]);
 
+			return {"result":res};
 		}
 		catch(err){
 			console.log(`Error in ChatModel EditMessage : ${err}`);
