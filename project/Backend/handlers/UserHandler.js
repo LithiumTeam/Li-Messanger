@@ -93,7 +93,7 @@ class UserHandler{
       			} 
 
 			else {
-			  let data_send = { id: user.result[0].id, name: user.result[0].name, email: user.result[0].email, date_joined: user.result[0].date_joined };
+			  let data_send = { id: user.result[0].ID, name: user.result[0].name, email: user.result[0].email, date_joined: user.result[0].date_joined };
 			  res.send(data_send);
 			}
 		}
@@ -129,7 +129,7 @@ class UserHandler{
 			    if(get_user.result.length == 0){
 				    return res.status(400).send({ error: 'no users were found' });
 			    }else{
-				    let send_data = {name : get_user.result[0].name,username:get_user.result[0].username, date_joined: get_user.result[0].date_joined}
+				    let send_data = {id : get_user.result[0].ID , name : get_user.result[0].name,username:get_user.result[0].username, date_joined: get_user.result[0].date_joined}
 
 				    res.send(send_data);
 			    }

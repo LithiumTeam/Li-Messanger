@@ -17,7 +17,7 @@ class ChatHandler{
 			if(conversations.error){
 				res.status(500).send({"error":"there was a error"});
 			}else{
-				res.send({"status":"success","result":conversation.result});
+				res.send({"status":"success","result":conversations.result});
 			}
 		}
 		catch(err){
