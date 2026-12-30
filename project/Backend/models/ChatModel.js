@@ -1,9 +1,13 @@
 const pool = require('../utils/DBUtils')
 
 class ChatModel{
-	async GetConversations(){
+	async GetConversations(user_id){
 		try{
+			let res = await pool.query(`SELECT * FROM conversations WHERE user_one_id = ? OR user_two_id = ?`,[user_id,user_id]);
 
+			let data = res[0];
+
+			return {"result":data};
 		}
 		catch(err){
 			console.log(`Error in ChatModel GetConversations : ${err}`);
@@ -11,9 +15,11 @@ class ChatModel{
 		}
 	}
 
-	async InsertConversation(){
+	async InsertConversation(FirstID,SecondID){
 		try{
+			let [res] = await pool.query(`INSERT INTO conversations (user_one_id,user_two_id) VALUES (?,?) `,[FirstID,SecondID]);
 
+			return {"result" : res};
 		}
 		catch(err){
 			console.log(`Error in ChatModel InsertConversation : ${err}`);
