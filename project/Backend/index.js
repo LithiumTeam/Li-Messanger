@@ -6,6 +6,7 @@ const cookie_parser = require('cookie-parser');
 require('dotenv').config();
 
 const UserRoutes = require('./routes/UserRoutes');
+const ChatRoutes = require('./routes/ChatRoutes');
 
 const app = express();
 
@@ -19,6 +20,7 @@ app.use(morgan());
 app.use(helmet());
 
 app.use('/api/auth',UserRoutes);
+app.use('/api/chat',ChatRoutes);
 
 let port = process.env.PORT || 5500;
 app.listen(port,() => {
