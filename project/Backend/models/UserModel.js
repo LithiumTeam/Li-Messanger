@@ -40,19 +40,6 @@ class UserModel{
         }
     }
 
-    async SetPassword(password,id){
-        try{
-            const res = await pool.query(`UPDATE user
-                                          SET password = ?
-                                          WHERE id = ?; `,[password,id]);
-
-            return {"result":"success"};
-
-        }catch(err){
-            console.log(`Error In User DB InsertUser : ${err}`);
-            return {"error":"there was a error"}; 
-        }
-    }
 }
 
 module.exports = UserModel;
