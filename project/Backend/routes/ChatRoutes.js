@@ -9,7 +9,7 @@ const Router = express.Router();
 
 Router.get('/get_conversations',auth,chat_handler.GetConversations);
 
-Router.get('/get_messages',auth,chat_handler.GetMessages);
+Router.post('/get_messages',auth,chat_handler.GetMessages);
 
 Router.post('/insert_conversation',auth,chat_handler.InsertConversation);
 

@@ -62,7 +62,23 @@ class ChatHandler{
 
 	async GetMessages(req,res){
 		try{
+			const schema = {
+				chat_id:Joi.number().required()
+			}
 
+			let validation = Joi.object(schema).validate(req.body);
+
+			if(validation.error){
+				res.status(400).send({"error":validation.error.message});
+			}else{
+				let get_messages = await chat_model.GetMessages(req.userData.id,req.body.chat_id);
+
+				if(get_messages.error){
+					res.status(500).send({"error":"there was a error"});
+				}else{
+					res.send({"status":"success","result":get_messages});
+				}
+			}
 		}
 		catch(err){
 			console.log(`Error in ChatHandler GetMessages : ${err}`);
@@ -72,7 +88,23 @@ class ChatHandler{
 
 	async DeleteMessage(req,res){
 		try{
+			const schema = {
+				message_id:Joi.number().required()
+			};
 
+			const validation = Joi.object(schema).validate(req.body);
+
+			if(validation.error){
+				res.status(400).send({"error":validation.error.message});
+			}else{
+				const delete_message = await chat_model.DeleteMessage(req.body.message_id,req.userData.id);
+
+				if(delete_message.error){
+					res.status(500).send({"error":"there was a error"});
+				}else{
+					res.send({"status":"success"});
+				}
+			}
 		}
 		catch(err){
 			console.log(`Error in ChatHandler DeleteMessage : ${err}`);
@@ -82,7 +114,25 @@ class ChatHandler{
 
 	async EditMessage(req,res){
 		try{
+			const schema = {
+				message_id:Joi.number().required(),
+				new_content:Joi.string().required()
+			};
 
+			const validation = Joi.object(schema).validate(req.body);
+
+			if(validation.error){
+				res.status(400).send({"error":validation.error.message});
+			}else{
+				const delete_message = await chat_model.EditMessage(req.body.new_content,req.body.message_id,req.userData.id);
+
+				if(delete_message.error){
+					res.status(500).send({"error":"there was a error"});
+				}else{
+					res.send({"status":"success"});
+				}
+			}
+	
 		}
 		catch(err){
 			console.log(`Error in ChatHandler EditMessage : ${err}`);
