@@ -30,13 +30,6 @@ export const GlobalStyle = createGlobalStyle`
         overflow: hidden;
     }
 
-    body {
-        background-image: url('src/assets/image/background.png');
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-    }
-
     .center-box {
         position: absolute;
         inset: 0;
